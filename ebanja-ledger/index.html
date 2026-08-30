@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ebanja Ledger - Inventory and Credit Tracking for Ugandan MSMEs">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Ebanja Ledger</title>
+</head>
+<body>
+    <header class="app-header">
+        <h1>🏪 Ebanja Ledger</h1>
+        <nav>
+            <button data-tab="dashboard" class="active">Dashboard</button>
+            <button data-tab="inventory">Inventory</button>
+            <button data-tab="sales">Sales</button>
+            <button data-tab="credits">Credits</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="tab-content active">
+            <h2>Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Sales (Today)</h3>
+                    <p id="today-sales">UGX 0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Credits</h3>
+                    <p id="pending-credits">UGX 0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Low Stock Items</h3>
+                    <p id="low-stock-count">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Customers</h3>
+                    <p id="total-customers">0</p>
+                </div>
+            </div>
+            
+            <div class="alerts-section">
+                <h3>⚠️ Low Stock Alerts</h3>
+                <ul id="low-stock-alerts"></ul>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory" class="tab-content">
+            <h2>Inventory Management</h2>
+            <form id="add-item-form" class="form-card">
+                <h3>Add New Item</h3>
+                <input type="text" id="item-name" placeholder="Item Name" required>
+                <input type="number" id="item-quantity" placeholder="Quantity" required>
+                <input type="number" id="item-price" placeholder="Price (UGX)" required>
+                <input type="number" id="item-reorder-level" placeholder="Reorder Level" required>
+                <button type="submit">Add Item</button>
+            </form>
+            
+            <div class="inventory-list">
+                <h3>Current Stock</h3>
+                <table id="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sales Section -->
+        <section id="sales" class="tab-content">
+            <h2>Record Sale</h2>
+            <form id="record-sale-form" class="form-card">
+                <h3>New Sale</h3>
+                <select id="sale-item" required>
+                    <option value="">Select Item</option>
+                </select>
+                <input type="number" id="sale-quantity" placeholder="Quantity" min="1" required>
+                <input type="text" id="sale-customer" placeholder="Customer Name (Optional)">
+                <input type="tel" id="sale-phone" placeholder="Phone Number (for credit)">
+                <label>
+                    <input type="checkbox" id="sale-is-credit">
+                    Mark as Credit (Ebanja)
+                </label>
+                <button type="submit">Record Sale</button>
+            </form>
+            
+            <div class="sales-history">
+                <h3>Recent Sales</h3>
+                <table id="sales-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Credits Section -->
+        <section id="credits" class="tab-content">
+            <h2>Credit Tracker (Ebanja)</h2>
+            <div class="credits-list">
+                <h3>Outstanding Credits</h3>
+                <table id="credits-table">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="credits-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Ebanja Ledger - Made for Uganda 🇺🇬</p>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker registered:', reg))
+                .catch(err => console.error('SW registration failed:', err));
+        }
+    </script>
+</body>
+</html>
